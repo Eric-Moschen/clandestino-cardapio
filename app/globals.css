@@ -1791,3 +1791,687 @@ footer {
         font-size: 8px;
     }
 }.orderTimeline{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0;color:var(--muted);font-size:12px}.orderTimeline span{padding:4px 7px;border:1px solid var(--line);border-radius:6px}
+
+
+/* Pedidos por mesa — salão, cozinha e comanda */
+.staffPage {
+    width: min(100%, 1180px);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f2f0e7;
+}
+
+.staffPage .eyebrow {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: .16em;
+    font-weight: 700;
+}
+
+.staffPage .muted {
+    color: #a9b0a3;
+}
+
+.staffHeader {
+    align-items: flex-start;
+}
+
+.staffHeader h1 {
+    color: var(--gold2);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.15;
+}
+
+.staffHeader p {
+    margin: 8px 0 14px;
+    line-height: 1.5;
+}
+
+.waiterOrderDesk {
+    display: grid;
+    gap: 18px;
+    padding: clamp(18px, 3vw, 28px);
+    margin-bottom: 22px;
+    background: linear-gradient(145deg, #171f1a, #111713);
+    border-color: #4d4937;
+}
+
+.waiterOrderDesk .panelHeading {
+    margin: 0;
+}
+
+.waiterOrderDesk .panelHeading h2,
+.waiterOrderDesk > h3 {
+    color: var(--gold2);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.waiterOrderDesk > h3 {
+    margin: 8px 0 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #3b4235;
+    font-size: 20px;
+}
+
+.waiterOrderDesk > label {
+    display: grid;
+    gap: 8px;
+    max-width: 420px;
+    color: #e3dfd2;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.waiterOrderDesk input:not([type="checkbox"]),
+.waiterOrderDesk textarea,
+.waiterOrderDesk select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #4b5546;
+    border-radius: 7px;
+    background: #0c120f;
+    color: #f4f0e5;
+    font: 14px Arial, Helvetica, sans-serif;
+    color-scheme: dark;
+}
+
+.waiterOrderDesk textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.waiterProductGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.waiterProduct {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #394538;
+    border-radius: 10px;
+    background: #101813;
+    transition: border-color .15s, background .15s;
+}
+
+.waiterProduct:hover {
+    border-color: #9b8050;
+    background: #151e17;
+}
+
+.waiterProduct > div {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+.waiterProduct strong {
+    color: #f0e7d2;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.waiterProduct p {
+    margin: 0;
+    color: #aeb6a8;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.waiterProduct small {
+    color: var(--gold2);
+    font-size: 12px;
+}
+
+.waiterProduct .adminButton {
+    flex: 0 0 auto;
+}
+
+.cartItem {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #4b4938;
+    border-radius: 10px;
+    background: #101713;
+}
+
+.cartItemHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cartItemHeader > strong {
+    color: var(--gold2);
+    font-size: 15px;
+}
+
+.cartItem > label {
+    display: grid;
+    gap: 7px;
+    max-width: 620px;
+    color: #d6d9ce;
+    font-size: 12px;
+}
+
+.cartItem > label input {
+    max-width: 130px;
+}
+
+.addonOption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #2d382d;
+}
+
+.addonOption:last-child {
+    border-bottom: 0;
+}
+
+.addonOption label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #d9ddcf;
+    font-size: 13px;
+}
+
+.addonOption input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--gold);
+}
+
+.addonOption input[type="number"] {
+    width: 82px;
+    min-height: 36px;
+}
+
+.waiterOrderDesk > .adminButton {
+    justify-self: start;
+    min-height: 44px;
+}
+
+.ordersBoard {
+    display: grid;
+    gap: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.ordersBoard .filterBar {
+    align-items: end;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #343e32;
+    border-radius: 10px;
+    background: #141b15;
+}
+
+.ordersBoard .filterBar label {
+    display: grid;
+    gap: 7px;
+    max-width: 280px;
+    color: #d8ddcf;
+    font-size: 12px;
+}
+
+.ordersBoard .filterBar select {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid #414c3e;
+    border-radius: 7px;
+    background: #0d130f;
+    color: #f1eddf;
+}
+
+.orderCard {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #3c4638;
+    border-left: 4px solid #82a16c;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #171e18, #111713);
+    box-shadow: 0 8px 24px #0002;
+}
+
+.orderCard.sla-yellow {
+    border-left-color: #d6ad54;
+}
+
+.orderCard.sla-red {
+    border-left-color: #d97862;
+}
+
+.orderCard > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.orderCard > header h3 {
+    margin: 7px 0;
+    color: #f0e7d2;
+    font: 600 21px/1.25 Georgia, "Times New Roman", serif;
+}
+
+.orderCard > header p {
+    margin: 5px 0 0;
+    font-size: 12px;
+}
+
+.orderTimer {
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+    min-width: 92px;
+    padding: 10px 12px;
+    border: 1px solid #46513e;
+    border-radius: 9px;
+    background: #0e150f;
+}
+
+.orderTimer strong {
+    color: var(--gold2);
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+}
+
+.orderTimer span {
+    color: #aeb8a7;
+    font-size: 11px;
+}
+
+.sla-yellow .orderTimer span {
+    color: #e5c16f;
+}
+
+.sla-red .orderTimer span {
+    color: #ee927e;
+}
+
+.orderTimeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 16px 0;
+    color: #b5bdaf;
+    font-size: 11px;
+}
+
+.orderTimeline span {
+    padding: 6px 8px;
+    border: 1px solid #374234;
+    border-radius: 6px;
+    background: #111812;
+}
+
+.orderItems {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid #354032;
+    border-bottom: 1px solid #354032;
+}
+
+.orderItem {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 12px 2px;
+    border-bottom: 1px solid #293429;
+}
+
+.orderItem:last-child {
+    border-bottom: 0;
+}
+
+.orderItem > div {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+.orderItem strong {
+    color: #e9e7dc;
+    font-size: 13px;
+}
+
+.orderItem small {
+    color: #aeb7a7;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.orderItem > strong {
+    white-space: nowrap;
+    color: var(--gold2);
+}
+
+.orderNotes {
+    margin: 14px 0 0;
+    padding: 11px 13px;
+    border-radius: 7px;
+    background: #242116;
+    color: #e8d9b4;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.orderFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.orderFooter > strong {
+    color: var(--gold2);
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.orderFooter .callActions {
+    justify-content: flex-end;
+}
+
+.orderFooter .pill {
+    background: #293628;
+    color: #d1dfc6;
+    border: 1px solid #46563e;
+}
+
+.finishedOrders {
+    padding: 14px 16px;
+    border: 1px solid #354032;
+    border-radius: 9px;
+    background: #141b15;
+    color: #d9ddcf;
+}
+
+.finishedOrders summary {
+    cursor: pointer;
+    color: var(--gold2);
+    font-weight: 700;
+}
+
+.finishedOrders p {
+    padding: 8px 0;
+    margin: 0;
+    border-bottom: 1px solid #2d382d;
+    color: #aeb7a7;
+    font-size: 12px;
+}
+
+.printOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    overflow: auto;
+    padding: 20px;
+    background: #080b09f2;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.printToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: min(100%, 720px);
+    padding: 12px;
+    border: 1px solid #3c4638;
+    border-radius: 9px;
+    background: #151c16;
+}
+
+.printToolbar label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: auto;
+    color: #e4e0d3;
+    font-size: 12px;
+}
+
+.printToolbar select {
+    min-height: 36px;
+    padding: 6px 9px;
+    border: 1px solid #485442;
+    border-radius: 6px;
+    background: #0c120e;
+    color: #f2f0e7;
+}
+
+.thermalTicket {
+    width: 80mm;
+    max-width: 100%;
+    padding: 5mm;
+    background: #fff;
+    color: #111;
+    box-shadow: 0 12px 40px #0008;
+    font: 12px/1.4 Arial, Helvetica, sans-serif;
+}
+
+html[data-print-width="58"] .thermalTicket {
+    width: 58mm;
+}
+
+.thermalTicket h1 {
+    margin: 0;
+    text-align: center;
+    font: 800 17px/1.2 Arial, Helvetica, sans-serif;
+    letter-spacing: .04em;
+}
+
+.thermalTicket > p {
+    margin: 5px 0;
+    text-align: center;
+}
+
+.thermalTicket hr {
+    border: 0;
+    border-top: 1px dashed #555;
+    margin: 9px 0;
+}
+
+.thermalTicket section {
+    padding: 5px 0;
+}
+
+.ticketLine {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ticketLine strong:last-child {
+    white-space: nowrap;
+}
+
+.thermalTicket .ticketSub {
+    margin: 3px 0 0 9px;
+    font-size: 10px;
+}
+
+@media (max-width: 760px) {
+    .waiterProductGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .waiterProduct {
+        padding: 13px;
+    }
+
+    .orderCard {
+        padding: 15px;
+    }
+
+    .orderCard > header {
+        gap: 10px;
+    }
+
+    .orderCard > header h3 {
+        font-size: 18px;
+    }
+
+    .orderTimer {
+        min-width: 78px;
+        padding: 8px;
+    }
+
+    .orderTimer strong {
+        font-size: 18px;
+    }
+
+    .orderFooter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .orderFooter .callActions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 520px) {
+    .staffPage {
+        padding: 18px 12px 32px;
+    }
+
+    .staffHeader {
+        gap: 10px;
+    }
+
+    .staffHeader h1 {
+        font-size: 27px;
+    }
+
+    .staffHeader > form .adminButton {
+        padding: 9px 11px;
+    }
+
+    .waiterOrderDesk {
+        padding: 15px;
+    }
+
+    .waiterProduct {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .waiterProduct .adminButton {
+        width: 100%;
+    }
+
+    .cartItem {
+        padding: 13px;
+    }
+
+    .addonOption {
+        align-items: flex-start;
+    }
+
+    .ordersBoard .filterBar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ordersBoard .filterBar label {
+        max-width: none;
+    }
+
+    .orderCard > header {
+        flex-direction: column;
+    }
+
+    .orderTimer {
+        justify-items: start;
+        width: 100%;
+    }
+
+    .orderItem {
+        gap: 10px;
+    }
+
+    .printOverlay {
+        padding: 10px;
+    }
+
+    .printToolbar {
+        justify-content: flex-start;
+    }
+
+    .printToolbar label {
+        width: 100%;
+    }
+}
+
+@media print {
+    @page {
+        size: auto;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #111 !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .printOverlay,
+    .printOverlay * {
+        visibility: visible !important;
+    }
+
+    .printOverlay {
+        position: absolute !important;
+        inset: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    .printToolbar {
+        display: none !important;
+    }
+
+    .thermalTicket {
+        width: 80mm;
+        max-width: none !important;
+        margin: 0 auto !important;
+        padding: 3mm !important;
+        box-shadow: none !important;
+    }
+
+    html[data-print-width="58"] .thermalTicket {
+        width: 58mm !important;
+    }
+}
