@@ -42,6 +42,13 @@ export async function POST(request: Request) {
     p_idempotency_key: key, p_notes: payload.notes ?? "", p_items: payload.items,
   });
   if (error) {
+    // Detalhes técnicos ficam apenas nos logs do servidor; não expor SQL ao cliente.
+    console.error("[POST /api/orders] create_waiter_order failed", {
+      code: error.code,
+      message: error.message,
+      hint: error.hint,
+      details: error.details,
+    });
     const status = error.code === "42501" ? 403 : error.code === "23505" ? 409 : error.code === "22023" ? 400 : 500;
     return NextResponse.json({ error: status === 500 ? "Não foi possível criar o pedido." : error.message }, { status });
   }
