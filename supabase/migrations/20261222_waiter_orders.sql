@@ -14,6 +14,14 @@ grant select (id,category_id,name,description,ingredients,details,price,image_pa
   on public.products to anon;
 grant select on public.products to authenticated;
 
+-- Usuários autenticados sem vínculo de equipe também não recebem campos operacionais.
+drop policy if exists "Public reads available products" on public.products;
+create policy "Public reads available products" on public.products for select to anon, authenticated using (
+  (is_available = true and exists (select 1 from public.categories c where c.id = category_id and c.is_active = true)
+    and (auth.role() = 'anon' or (select public.is_active_staff()) or (select public.is_admin())))
+  or (select public.is_admin())
+);
+
 alter table public.staff_users
   add column if not exists role text not null default 'WAITER'
     check (role in ('WAITER','KITCHEN','MANAGER'));
