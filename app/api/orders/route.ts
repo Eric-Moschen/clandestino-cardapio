@@ -9,7 +9,7 @@ export async function GET() {
   const { data: admin } = await supabase.from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle();
   if (!staff?.is_active && !admin) return NextResponse.json({ error: "Acesso não autorizado." }, { status: 403 });
   const { data, error } = await supabase.from("orders")
-    .select("id,status,notes,subtotal,created_at,printed_at,printed_by,print_count,preparation_started_at,finished_at,table:restaurant_tables(number,name),waiter:staff_users(display_name),items:order_items(id,product_name,unit_price,prep_time_minutes,quantity,notes,line_total,addons:order_item_addons(addon_name,unit_price,quantity,line_total))")
+    .select("id,status,notes,subtotal,created_at,printed_at,printed_by,printed_by_name,print_count,preparation_started_at,finished_at,table:restaurant_tables(number,name),waiter:staff_users(display_name),items:order_items(id,product_name,unit_price,prep_time_minutes,quantity,notes,line_total,addons:order_item_addons(addon_name,unit_price,quantity,line_total))")
     .order("created_at", { ascending: false }).limit(250);
   if (error) return NextResponse.json({ error: "Falha ao consultar pedidos." }, { status: 500 });
   const { data: settings } = await supabase.from("restaurant_settings").select("print_timeout_minutes").eq("id", true).maybeSingle();

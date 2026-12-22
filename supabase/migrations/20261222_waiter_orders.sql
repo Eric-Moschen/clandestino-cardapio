@@ -7,6 +7,13 @@ alter table public.products
     check (prep_time_minutes between 1 and 240),
   add column if not exists has_waiter_addons boolean not null default false;
 
+-- Evita expor campos operacionais pelo endpoint REST público de products.
+-- Anon recebe apenas colunas do cardápio; authenticated (equipe/admin) pode ler os campos operacionais.
+revoke select on public.products from anon, authenticated;
+grant select (id,category_id,name,description,ingredients,details,price,image_path,video_path,is_available,sort_order,created_at,updated_at)
+  on public.products to anon;
+grant select on public.products to authenticated;
+
 alter table public.staff_users
   add column if not exists role text not null default 'WAITER'
     check (role in ('WAITER','KITCHEN','MANAGER'));
@@ -47,6 +54,7 @@ create table if not exists public.orders (
   created_at timestamptz not null default now(),
   printed_at timestamptz,
   printed_by uuid references auth.users(id),
+  printed_by_name text,
   print_count integer not null default 0 check(print_count >= 0),
   preparation_started_at timestamptz,
   finished_at timestamptz,
@@ -220,6 +228,7 @@ begin
  if v_status is null then raise exception 'ORDER_NOT_FOUND' using errcode='P0002'; end if;
  update public.orders set
    printed_at=coalesce(printed_at,now()), printed_by=coalesce(printed_by,v_uid),
+   printed_by_name=coalesce(printed_by_name,(select display_name from public.staff_users where user_id=v_uid),'Administrador'),
    print_count=print_count+1,
    status=case when status='CREATED' then 'PRINTED' else status end
  where id=p_order_id;
