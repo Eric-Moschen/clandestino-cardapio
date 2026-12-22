@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 type Product={id:string;name:string;price:number;description:string;prep_time_minutes:number;has_waiter_addons:boolean;image_path:string|null};
 type Table={id:string;number:number;name:string|null};
@@ -8,8 +8,8 @@ type CartItem={productId:string;name:string;price:number;quantity:number;notes:s
 export default function WaiterOrderDesk({products:initialProducts,tables,addons:initialAddons}:{products:Product[];tables:Table[];addons:Addon[]}){
  const [products,setProducts]=useState(initialProducts),[addons,setAddons]=useState(initialAddons),[tableId,setTableId]=useState(""),[draftSessionId,setDraftSessionId]=useState(""),[idempotencyKey,setIdempotencyKey]=useState(""),[cart,setCart]=useState<CartItem[]>([]),[notes,setNotes]=useState(""),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
  const supabase=useMemo(()=>createClient(),[]);
- useEffect(()=>{const ch=supabase.channel("waiter-menu-live").on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>void refresh()).on("postgres_changes",{event:"*",schema:"public",table:"waiter_product_addons"},()=>void refresh()).subscribe();const poll=window.setInterval(()=>void refresh(),15000);return()=>{clearInterval(poll);void supabase.removeChannel(ch)}},[supabase]);
- async function refresh(){const [{data:p},{data:a}]=await Promise.all([supabase.from("products").select("id,name,price,description,prep_time_minutes,has_waiter_addons,image_path").eq("is_available",true).order("name"),supabase.from("waiter_product_addons").select("id,product_id,name,price,min_quantity,max_quantity").eq("is_active",true)]);if(p)setProducts(p as Product[]);if(a)setAddons(a as Addon[])}
+ const refresh=useCallback(async()=>{const [{data:p},{data:a}]=await Promise.all([supabase.from("products").select("id,name,price,description,prep_time_minutes,has_waiter_addons,image_path").eq("is_available",true).order("name"),supabase.from("waiter_product_addons").select("id,product_id,name,price,min_quantity,max_quantity").eq("is_active",true)]);if(p)setProducts(p as Product[]);if(a)setAddons(a as Addon[])},[supabase]);
+ useEffect(()=>{const ch=supabase.channel("waiter-menu-live").on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>void refresh()).on("postgres_changes",{event:"*",schema:"public",table:"waiter_product_addons"},()=>void refresh()).subscribe();const poll=window.setInterval(()=>void refresh(),15000);return()=>{clearInterval(poll);void supabase.removeChannel(ch)}},[refresh]);
  function addProduct(p:Product){setCart(old=>{const existing=old.find(x=>x.productId===p.id&&!x.notes&&!x.addons.length);if(existing)return old.map(x=>x===existing?{...x,quantity:Math.min(99,x.quantity+1)}:x);return [...old,{productId:p.id,name:p.name,price:Number(p.price),quantity:1,notes:"",addons:[]}]})}
  function updateItem(index:number,patch:Partial<CartItem>){setCart(old=>old.map((x,i)=>i===index?{...x,...patch}:x))}
  function changeTable(next:string){if(next!==tableId&&cart.length&&!window.confirm("Trocar de mesa e descartar o rascunho atual?"))return;setTableId(next);setDraftSessionId(next?crypto.randomUUID():"");setIdempotencyKey("");setCart([]);setNotes("");setMessage("")}

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { calculateOrderSla } from "@/lib/orders/sla.mjs";
 import ThermalTicket from "@/components/orders/thermal-ticket";
@@ -9,8 +9,8 @@ function money(v:number){return v.toLocaleString("pt-BR",{style:"currency",curre
 export default function OrdersBoard({initialOrders,printTimeoutMinutes}:{initialOrders:Order[];printTimeoutMinutes:number}){
  const [orders,setOrders]=useState(initialOrders),[timeout,setTimeout]=useState(printTimeoutMinutes),[now,setNow]=useState(Date.now()),[printing,setPrinting]=useState<Order|null>(null);
  const supabase=useMemo(()=>createClient(),[]);
- async function refresh(){const r=await fetch("/api/orders",{cache:"no-store"});if(r.ok){const d=await r.json();setOrders(d.orders??[]);if(Number.isInteger(d.printTimeoutMinutes))setTimeout(d.printTimeoutMinutes)}}
- useEffect(()=>{const timer=window.setInterval(()=>setNow(Date.now()),1000);const channel=supabase.channel("orders-board").on("postgres_changes",{event:"*",schema:"public",table:"orders"},()=>void refresh()).subscribe();const poll=window.setInterval(()=>void refresh(),10000);return()=>{clearInterval(timer);clearInterval(poll);void supabase.removeChannel(channel)}},[supabase]);
+ const refresh=useCallback(async()=>{const r=await fetch("/api/orders",{cache:"no-store"});if(r.ok){const d=await r.json();setOrders(d.orders??[]);if(Number.isInteger(d.printTimeoutMinutes))setTimeout(d.printTimeoutMinutes)}},[]);
+ useEffect(()=>{const timer=window.setInterval(()=>setNow(Date.now()),1000);const channel=supabase.channel("orders-board").on("postgres_changes",{event:"*",schema:"public",table:"orders"},()=>void refresh()).subscribe();const poll=window.setInterval(()=>void refresh(),10000);return()=>{clearInterval(timer);clearInterval(poll);void supabase.removeChannel(channel)}},[refresh,supabase]);
  async function action(order:Order,actionName:string){const r=await fetch("/api/orders/"+order.id+"/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:actionName})});if(!r.ok){const d=await r.json().catch(()=>({}));alert(d.error??"Não foi possível atualizar o pedido.");return false}await refresh();return true}
  const active=orders.filter(o=>o.status!=="FINISHED"),done=orders.filter(o=>o.status==="FINISHED");
  return <><div className="ordersBoard"><div className="panelHeading"><h2>Em andamento ({active.length})</h2><span className="muted">Atualização automática</span></div>{active.length===0?<div className="emptyState"><h3>Nenhum pedido em andamento</h3><p>Os pedidos enviados pelos garçons aparecerão aqui.</p></div>:active.map(order=>{const table=first(order.table),waiter=first(order.waiter),sla=calculateOrderSla({status:order.status,createdAt:order.created_at,printedAt:order.printed_at,prepTimeMinutes:order.items.map(i=>i.prep_time_minutes),printTimeoutMinutes:timeout,now});
