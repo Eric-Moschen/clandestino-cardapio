@@ -8,8 +8,8 @@ as $$ declare v_addon jsonb; begin
  delete from public.waiter_product_addons where product_id=p_product_id;
  update public.products set has_waiter_addons=p_enabled where id=p_product_id;
  if p_enabled then for v_addon in select value from jsonb_array_elements(p_addons) loop
-  if length(trim(coalesce(v_addon->>'name','')))<1 or length(trim(v_addon->>'name'))>80 or coalesce((v_addon->>'price')::numeric,-1)<0 then raise exception 'INVALID_ADDON' using errcode='22023'; end if;
-  insert into public.waiter_product_addons(product_id,name,price,is_active,min_quantity,max_quantity) values(p_product_id,trim(v_addon->>'name'),(v_addon->>'price')::numeric,true,0,1);
+  if length(trim(coalesce(v_addon->>'name','')))<1 or length(trim(v_addon->>'name'))>80 or coalesce((v_addon->>'price')::numeric,-1)<0 or coalesce((v_addon->>'min_quantity')::integer,0)<0 or coalesce((v_addon->>'min_quantity')::integer,0)>20 or coalesce((v_addon->>'max_quantity')::integer,1)<1 or coalesce((v_addon->>'max_quantity')::integer,1)>20 or coalesce((v_addon->>'min_quantity')::integer,0)>coalesce((v_addon->>'max_quantity')::integer,1) then raise exception 'INVALID_ADDON' using errcode='22023'; end if;
+  insert into public.waiter_product_addons(product_id,name,price,is_active,min_quantity,max_quantity) values(p_product_id,trim(v_addon->>'name'),(v_addon->>'price')::numeric,coalesce((v_addon->>'is_active')::boolean,true),coalesce((v_addon->>'min_quantity')::integer,0),coalesce((v_addon->>'max_quantity')::integer,1));
  end loop; end if;
 end $$;
 revoke all on function public.replace_waiter_product_addons(uuid,boolean,jsonb) from public;

@@ -109,7 +109,7 @@ create policy "Admins manage waiter addons" on public.waiter_product_addons
  for all to authenticated using((select public.is_admin())) with check((select public.is_admin()));
 drop policy if exists "Staff read active waiter addons" on public.waiter_product_addons;
 create policy "Staff read active waiter addons" on public.waiter_product_addons
- for select to authenticated using((select public.is_active_staff()) and is_active);
+ for select to authenticated using(is_active and exists(select 1 from public.staff_users s where s.user_id=(select auth.uid()) and s.is_active and s.role in ('WAITER','MANAGER')));
 
 drop policy if exists "Admins manage restaurant settings" on public.restaurant_settings;
 create policy "Admins manage restaurant settings" on public.restaurant_settings
@@ -202,6 +202,11 @@ begin
      values(v_order_item_id,v_addon_row.id,v_addon_row.name,v_addon_row.price,v_addon_qty,v_addon_row.price*v_addon_qty);
      v_item_total:=v_item_total+(v_addon_row.price*v_addon_qty);
    end loop;
+   if exists (
+     select 1 from public.waiter_product_addons a
+     where a.product_id=v_product.id and a.is_active and a.min_quantity>0
+       and not exists(select 1 from public.order_item_addons ia where ia.order_item_id=v_order_item_id and ia.addon_id=a.id and ia.quantity>=a.min_quantity)
+   ) then raise exception 'REQUIRED_ADDON_MISSING' using errcode='22023'; end if;
    update public.order_items set line_total=v_item_total where id=v_order_item_id;
    v_subtotal:=v_subtotal+v_item_total;
  end loop;
