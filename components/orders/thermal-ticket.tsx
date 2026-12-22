@@ -1,5 +1,5 @@
 "use client";
-type TicketOrder={id:string;notes:string;subtotal:number;created_at:string;items:{product_name:string;quantity:number;notes:string;line_total:number;addons:{addon_name:string;quantity:number}[]}[];table:{number:number;name:string|null}|{number:number;name:string|null}|null;waiter:{display_name:string}|{display_name:string}[]|null};
+type TicketOrder={id:string;notes:string;subtotal:number;created_at:string;items:{product_name:string;quantity:number;notes:string;line_total:number;addons:{addon_name:string;quantity:number}[]}[];table:{number:number;name:string|null}|{number:number;name:string|null}[]|null;waiter:{display_name:string}|{display_name:string}[]|null};
 function first<T>(v:T|T[]|null):T|null{return Array.isArray(v)?v[0]??null:v}
 function money(v:number){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 export default function ThermalTicket({order,onClose,onPrinted}:{order:TicketOrder;onClose:()=>void;onPrinted:()=>Promise<boolean>}){
