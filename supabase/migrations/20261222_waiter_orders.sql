@@ -274,13 +274,13 @@ revoke all on function public.transition_waiter_order(uuid,text) from public;
 grant execute on function public.transition_waiter_order(uuid,text) to authenticated;
 
 -- Publicação em tempo real das tabelas operacionais. Idempotente.
-do $ begin
+do $$ begin
  alter publication supabase_realtime add table public.products;
-exception when duplicate_object then null; when undefined_object then null; end $;
-do $ begin
+exception when duplicate_object then null; when undefined_object then null; end $$;
+do $$ begin
  alter publication supabase_realtime add table public.waiter_product_addons;
-exception when duplicate_object then null; when undefined_object then null; end $;
-do $ begin
+exception when duplicate_object then null; when undefined_object then null; end $$;
+do $$ begin
  alter publication supabase_realtime add table public.orders;
 exception when duplicate_object then null; when undefined_object then null; end $$;
 do $$ begin
