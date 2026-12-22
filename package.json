@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node --test tests/orders-sla.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",
@@ -25,7 +26,7 @@
     "typescript": "^5.9.0",
     "@types/web-push": "^3.6.4"
   },
-    "overrides": {
+  "overrides": {
     "next": {
       "postcss": "^8.5.23"
     }

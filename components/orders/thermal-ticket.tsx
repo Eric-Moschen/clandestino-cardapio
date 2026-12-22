@@ -1,0 +1,10 @@
+"use client";
+type TicketOrder={id:string;notes:string;subtotal:number;created_at:string;items:{product_name:string;quantity:number;notes:string;line_total:number;addons:{addon_name:string;quantity:number}[]}[];table:{number:number;name:string|null}|{number:number;name:string|null}|null;waiter:{display_name:string}|{display_name:string}[]|null};
+function first<T>(v:T|T[]|null):T|null{return Array.isArray(v)?v[0]??null:v}
+function money(v:number){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+export default function ThermalTicket({order,onClose,onPrinted}:{order:TicketOrder;onClose:()=>void;onPrinted:()=>Promise<boolean>}){
+ const table=first(order.table),waiter=first(order.waiter);
+ async function print(){if(await onPrinted())window.print()}
+ return <div className="printOverlay"><div className="printToolbar"><label>Largura <select defaultValue="80" onChange={e=>document.documentElement.dataset.printWidth=e.target.value}><option value="58">58 mm</option><option value="80">80 mm</option></select></label><button className="adminButton secondary" onClick={onClose}>Fechar</button><button className="adminButton primary" onClick={()=>void print()}>Imprimir</button></div>
+ <article className="thermalTicket" id="thermal-ticket"><h1>O CLANDESTINO</h1><p>ROCK ’N’ BEER · PEDIDO</p><hr/><strong>MESA {table?.number??"—"}</strong><p>Pedido #{order.id.slice(0,8).toUpperCase()}</p><p>{new Date(order.created_at).toLocaleString("pt-BR")}</p><p>Garçom: {waiter?.display_name??"—"}</p><hr/>{order.items.map((item,i)=><section key={i}><div className="ticketLine"><strong>{item.quantity}x {item.product_name}</strong><strong>{money(Number(item.line_total))}</strong></div>{item.addons.map((a,j)=><p className="ticketSub" key={j}>+ {a.quantity}x {a.addon_name}</p>)}{item.notes&&<p className="ticketSub">Obs: {item.notes}</p>}</section>)}<hr/>{order.notes&&<p>Obs. pedido: {order.notes}</p>}<div className="ticketLine"><strong>TOTAL</strong><strong>{money(Number(order.subtotal))}</strong></div><hr/><p>Conferir itens antes do preparo.</p></article></div>
+}
