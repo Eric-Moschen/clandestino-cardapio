@@ -136,3 +136,17 @@ No formulário do produto, envie um vídeo MP4, WebM ou MOV de até 30 MB. O ví
 - A sessão do painel administrativo é encerrada após 10 minutos sem interação no navegador. Ao retornar à aba, o sistema verifica se o prazo expirou.
 - Em **Administração → Mesas**, cada mesa exibe o link exclusivo `/mesa?mesa=N` e a opção para copiá-lo. Use o link para gerar o QR Code ou gravá-lo na etiqueta NFC. Configure `NEXT_PUBLIC_SITE_URL` para fixar o domínio público em produção.
 - Ao abrir o detalhe de um produto com vídeo cadastrado, o vídeo inicia automaticamente, sem áudio, em loop. O navegador pode bloquear autoplay em algumas condições, mas o vídeo permanece disponível pelos controles.
+
+
+## Pedidos por mesa, adicionais do garçom e SLA
+
+1. Execute `supabase/migrations/20261222_waiter_orders.sql` no SQL Editor do Supabase.
+2. Execute em seguida `supabase/migrations/20261222_waiter_addons_admin_rpc.sql`.
+3. Configure o tempo limite de impressão em **Administração → Configurações**.
+4. Cadastre o tempo estimado e, se necessário, adicionais na edição do produto.
+5. Garçons ativos acessam `/garcom`, selecionam a mesa, montam o carrinho e confirmam explicitamente com o cliente antes de enviar.
+6. Acompanhe pedidos em **Administração → Pedidos**. A impressão é individual, com seleção de largura 58/80 mm.
+
+As tabelas de adicionais não têm leitura anônima. O cardápio público mantém consultas com lista explícita de colunas e não seleciona campos operacionais nem adicionais. Os pedidos preservam snapshots de produto/preço/tempo. Detalhes de estados, idempotência, SLA, auditoria e limitações da impressão do navegador estão em [docs/orders-and-sla.md](docs/orders-and-sla.md).
+
+**Importante:** execute as migrations na ordem acima antes de liberar as telas novas. Faça backup do banco antes da alteração em produção.
